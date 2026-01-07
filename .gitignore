@@ -1,0 +1,48 @@
+# Binaries
+geoalert
+*.exe
+*.test
+
+# Go
+bin/
+tmp/
+*.log
+
+# Modules
+go.sum
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Env
+.env
+.env.local
+
+# Docker
+.dockerignore
+
+# Coverage
+coverage.out
+coverage.html
+
+# Test
+test-report.xml
+
+# Local docker-compose overrides
+docker-compose.override.yml
+
+# Build artifacts
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Миграции (метаданные, не SQL-файлы!)
+# Не игнорируем migrations/*.sql — они нужны в репо!
+migrations/.gitkeep

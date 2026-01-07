@@ -1,0 +1,249 @@
+{
+	"info": {
+		"_postman_id": "b2471ff4-066a-4743-81f9-8cbb5d803188",
+		"name": "GeoAlert API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "34756718"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{base_url}}/api/v1/system/health"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Incident",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{x-api-key-dev}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Лесной пожар\",\n  \"description\": \"Пожар в районе 55.755, 37.615\",\n  \"polygon\": [\n    [37.610, 55.750],\n    [37.620, 55.750],\n    [37.620, 55.760],\n    [37.610, 55.760],\n    [37.610, 55.750]\n  ]\n}"
+				},
+				"url": "{{base_url}}/api/v1/incidents"
+			},
+			"response": []
+		},
+		{
+			"name": "List Incidents",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{x-api-key-dev}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/incidents?page=1&limit=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"incidents"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Incident by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{x-api-key-dev}}",
+						"type": "text"
+					}
+				],
+				"url": "{{base_url}}/api/v1/incidents/{{incident_id}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Check Location - Outside Zone",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"lat\": 55.800,\n  \"lon\": 38.000\n}"
+				},
+				"url": "{{base_url}}/api/v1/location/check"
+			},
+			"response": []
+		},
+		{
+			"name": "Check Location - Inside Zone",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"59428365-d4e2-4181-8edf-ca6895331bec\",\n  \"lat\": 55.755,\n  \"lon\": 37.615\n}"
+				},
+				"url": "{{base_url}}/api/v1/location/check"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Location Stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/incidents/stats?window=15",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"incidents",
+						"stats"
+					],
+					"query": [
+						{
+							"key": "window",
+							"value": "15"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Incident",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{x-api-key-dev}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Обновлённый лесной пожар\",\n  \"description\": \"Обновлённое описание пожара\",\n  \"polygon\": [\n    [37.615, 55.752],\n    [37.625, 55.752],\n    [37.625, 55.762],\n    [37.615, 55.762],\n    [37.615, 55.752]\n  ]\n}"
+				},
+				"url": "{{base_url}}/api/v1/incidents/{{incident_id}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Deactivate Incident",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{x-api-key-dev}}",
+						"type": "text"
+					}
+				],
+				"url": "{{base_url}}/api/v1/incidents/{{incident_id}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Check Location After Deactivation",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"456e4567-e89b-12d3-a456-426614174000\",\n  \"lat\": 55.755,\n  \"lon\": 37.615\n}"
+				},
+				"url": "{{base_url}}/api/v1/location/check"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "incident_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "x-api-key-dev",
+			"value": "dev-secret-key",
+			"type": "string"
+		}
+	]
+}
