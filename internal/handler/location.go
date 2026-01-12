@@ -2,12 +2,13 @@ package handler
 
 import (
 	"context"
-	"github.com/Vozhlak/geoalert/internal/service"
-	"github.com/gin-gonic/gin"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"time"
+
+	"github.com/Vozhlak/geoalert/internal/service"
+	"github.com/gin-gonic/gin"
 )
 
 type LocationHandler struct {

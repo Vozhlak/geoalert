@@ -2,10 +2,11 @@ package testutil
 
 import (
 	"context"
-	"github.com/redis/go-redis/v9"
-	"github.com/stretchr/testify/require"
 	"sync"
 	"testing"
+
+	"github.com/redis/go-redis/v9"
+	"github.com/stretchr/testify/require"
 )
 
 var (

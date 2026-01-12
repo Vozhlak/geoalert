@@ -1,11 +1,12 @@
 package config
 
 import (
-	"github.com/caarlos0/env/v11"
-	"github.com/joho/godotenv"
 	"log/slog"
 	"os"
 	"time"
+
+	"github.com/caarlos0/env/v11"
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -17,6 +18,8 @@ type Config struct {
 	StatsTimeWindowMinutes  int           `env:"STATS_TIME_WINDOW_MINUTES" envDefault:"15"`
 	WebhookRetryMaxAttempts int           `env:"WEBHOOK_RETRY_MAX_ATTEMPTS" envDefault:"3"`
 	WebhookRetryBaseDelay   time.Duration `env:"WEBHOOK_RETRY_BASE_DELAY" envDefault:"1s"`
+	AppReadTimeout          time.Duration `env:"APP_READ_TIMEOUT" envDefault:"30s"`
+	AppWriteTimeout         time.Duration `env:"APP_WRITE_TIMEOUT" envDefault:"30s"`
 }
 
 type DBConfig struct {
@@ -28,8 +31,8 @@ type DBConfig struct {
 	SSLMode  string `env:"SSL_MODE" envDefault:"disable"`
 }
 
-// LoadConfig загружает конфигурацию из окружения и .env файла (если существует)
-func LoadConfig() (*Config, error) {
+// Load загружает конфигурацию из окружения и .env файла (если существует)
+func Load() (*Config, error) {
 	if _, err := os.Stat(".env"); err == nil {
 		if err = godotenv.Load(); err != nil {
 			slog.Warn("failed to load .env file", "error", err)

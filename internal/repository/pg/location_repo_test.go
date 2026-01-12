@@ -2,11 +2,12 @@ package pg
 
 import (
 	"context"
+	"testing"
+	"time"
+
 	"github.com/Vozhlak/geoalert/internal/testutil"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	"time"
 )
 
 func TestLocationCheckRepository_Create(t *testing.T) {

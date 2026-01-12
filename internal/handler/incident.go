@@ -2,11 +2,12 @@ package handler
 
 import (
 	"errors"
-	"github.com/Vozhlak/geoalert/internal/service"
-	"github.com/gin-gonic/gin"
 	"net/http"
 	"strconv"
 	"strings"
+
+	"github.com/Vozhlak/geoalert/internal/service"
+	"github.com/gin-gonic/gin"
 )
 
 type IncidentHandler struct {

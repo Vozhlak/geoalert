@@ -2,9 +2,10 @@ package handler
 
 import (
 	"encoding/json"
-	"github.com/stretchr/testify/assert"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func getJSONBody(t *testing.T, w *httptest.ResponseRecorder) map[string]interface{} {

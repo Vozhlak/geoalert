@@ -3,18 +3,20 @@ package worker
 import (
 	"context"
 	"encoding/json"
-	"github.com/Vozhlak/geoalert/internal/domain"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/Vozhlak/geoalert/internal/domain"
+
+	"log/slog"
+
 	"github.com/Vozhlak/geoalert/internal/testutil"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"log/slog"
 )
 
 func TestWebhookWorker(t *testing.T) {

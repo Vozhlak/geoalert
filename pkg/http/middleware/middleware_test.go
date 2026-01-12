@@ -3,12 +3,13 @@ package middleware
 import (
 	"bytes"
 	"context"
-	"github.com/gin-gonic/gin"
-	"github.com/stretchr/testify/assert"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/gin-gonic/gin"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestAPIKeyAuth(t *testing.T) {

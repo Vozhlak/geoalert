@@ -8,9 +8,6 @@ bin/
 tmp/
 *.log
 
-# Modules
-go.sum
-
 # IDEs & Editors
 .idea/
 .vscode/

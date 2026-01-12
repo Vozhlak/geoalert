@@ -38,7 +38,7 @@ services:
       - REDIS_ADDR=redis:6379
       - OPERATOR_API_KEY=dev-secret-key
 #      - WEBHOOK_URL=http://host.docker.internal:9090/webhook
-      - WEBHOOK_URL=https://6verwt-37-77-108-175.ru.tuna.am/webhook
+      - WEBHOOK_URL=https://so46dq-37-77-108-175.ru.tuna.am/webhook
     depends_on:
       postgres:
         condition: service_healthy

@@ -4,11 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
+	"time"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 	"github.com/Vozhlak/geoalert/internal/repository/pg"
 	"github.com/Vozhlak/geoalert/internal/repository/redis"
-	"log/slog"
-	"time"
 )
 
 var (

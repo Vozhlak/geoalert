@@ -2,6 +2,7 @@ package pg
 
 import (
 	"context"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 )
 

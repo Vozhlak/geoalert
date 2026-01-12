@@ -10,7 +10,7 @@ type RouterDeps struct {
 	LocationHandler *handler.LocationHandler
 	IncidentHandler *handler.IncidentHandler
 	HealthHandler   *handler.HealthHandler
-	OperatorKey     string
+	OperatorApiKey  string
 }
 
 func RegisterRoutes(r *gin.Engine, deps RouterDeps) {
@@ -23,7 +23,7 @@ func RegisterRoutes(r *gin.Engine, deps RouterDeps) {
 
 	// Защищённые эндпоинты
 	incidents := api.Group("/incidents")
-	incidents.Use(httpMiddlware.ApiKeyAuth(deps.OperatorKey))
+	incidents.Use(httpMiddlware.ApiKeyAuth(deps.OperatorApiKey))
 	{
 		incidents.POST("", deps.IncidentHandler.Create)
 		incidents.GET("", deps.IncidentHandler.List)

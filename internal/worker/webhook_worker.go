@@ -6,11 +6,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/Vozhlak/geoalert/internal/domain"
-	"github.com/redis/go-redis/v9"
 	"log/slog"
 	"net/http"
 	"time"
+
+	"github.com/Vozhlak/geoalert/internal/domain"
+	"github.com/redis/go-redis/v9"
 )
 
 const (

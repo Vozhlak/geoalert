@@ -4,9 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"log/slog"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 	"github.com/lib/pq"
-	"log/slog"
 )
 
 type LocationCheckRepository struct {

@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 	"github.com/Vozhlak/geoalert/internal/service"
 	"github.com/stretchr/testify/mock"

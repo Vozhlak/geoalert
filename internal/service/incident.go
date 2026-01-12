@@ -5,10 +5,11 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"log/slog"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 	"github.com/Vozhlak/geoalert/internal/repository/pg"
 	"github.com/Vozhlak/geoalert/internal/repository/redis"
-	"log/slog"
 )
 
 var (

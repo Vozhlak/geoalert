@@ -5,9 +5,10 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"github.com/Vozhlak/geoalert/internal/domain"
 	"log/slog"
 	"time"
+
+	"github.com/Vozhlak/geoalert/internal/domain"
 )
 
 type IncidentRepository struct {

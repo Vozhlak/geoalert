@@ -3,6 +3,7 @@ package service
 
 import (
 	"context"
+
 	"github.com/Vozhlak/geoalert/internal/domain"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/mock"

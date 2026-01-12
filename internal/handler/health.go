@@ -2,9 +2,10 @@ package handler
 
 import (
 	"database/sql"
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
-	"net/http"
 )
 
 type HealthHandler struct {
